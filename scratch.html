@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tacie's Photography Scrapbook</title>
+  <!-- Google Fonts for that Wix scrapbook vibe -->
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Custom CSS 2 (100% from scratch, NO Bootstrap) -->
+  <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body id="top">
+
+  <!-- Div 1: Top Navigation Header -->
+  <div class="header-bar">
+    <h1 class="script-title">Film &amp; Outdoor Photography</h1>
+    <div class="nav-links">
+      <a href="index.html">← Back to About</a>
+      <a href="resume.html">Résumé</a>
+      <a href="#stats">Jump to Tableau Stats</a>
+      <a href="app.html" class="app-btn">Play Camera Roll Snake →</a>
+    </div>
+  </div>
+
+  <!-- Div 2: Main Intro & Photo Card -->
+  <div class="card-box">
+    <h2>Why I Love Photography</h2>
+    <p>Even though photography is a huge favorite of mine, it’s really just one of the creative mediums I love. I’m also really into videography, and honestly, I just like trying new things and seeing how different projects turn out. Whether I'm taking photos, putting a video together, or experimenting with a totally new idea, I love having a creative outlet where I can keep learning and making things my own.</p>
+
+    <img src="images/film.jpeg" alt="Film photography shot" class="hero-photo">
+  </div>
+
+  <!-- Div 3: Nested List (Unordered list inside an Ordered list) -->
+  <div class="card-box">
+    <h2>Favorite Spots to Shoot</h2>
+    <ol>
+      <li>Provo Canyon
+        <ul>
+          <li>Best right before sunset</li>
+          <li>Fall leaves in October</li>
+        </ul>
+      </li>
+      <li>Around Campus
+        <ul>
+          <li>Old brick buildings and courtyard shadows</li>
+          <li>Random candid shots with friends</li>
+        </ul>
+      </li>
+      <li>Up in the Mountains
+        <ul>
+          <li>Overcast days for softer lighting</li>
+          <li>Open fields and trail views</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Div 4: YouTube Video Embed -->
+  <div class="card-box">
+    <h2>Comms 101 Final Video</h2>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/iL-6x01IWoM?si=kEefJxO8L7LtA6_7"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- Div 5: Live Interactive Tableau Embed (on-page anchor target) -->
+  <div class="card-box" id="stats">
+    <h2>Interactive Photography Data (Tableau)</h2>
+    <p>Explore this live, interactive Tableau dashboard below:</p>
+
+    <div class="tableau-wrapper">
+      <div class='tableauPlaceholder' id='viz1797568590408' style='position: relative'>
+        <noscript>
+          <a href='#'>
+            <img alt='History of modern photography' src='https://public.tableau.com/static/images/Th/Thehistoryofmodernphotography/Historyofmodernphotography/1_rss.png' style='border: none' />
+          </a>
+        </noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='Thehistoryofmodernphotography/Historyofmodernphotography' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='static_image' value='https://public.tableau.com/static/images/Th/Thehistoryofmodernphotography/Historyofmodernphotography/1.png' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+        </object>
+      </div>
+      <script type='text/javascript'>
+        var divElement = document.getElementById('viz1797568590408');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '100%';
+        vizElement.style.height = '780px';
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+      </script>
+    </div>
+
+    <p style="margin-top: 1.5rem; text-align: center;">
+      <a href="#top" class="back-top-link">↑ Back to top</a>
+    </p>
+  </div>
+
+</body>
+</html>

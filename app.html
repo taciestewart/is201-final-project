@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camera Roll Snake</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f7e8ec;
+      color: #362f2d;
+      font-family: 'Courier Prime', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 3rem;
+      color: #c95f76;
+      margin: 0 0 0.25rem;
+    }
+
+    .subtitle {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .game-card {
+      background-color: #ffffff;
+      border: 3px solid #8fa356;
+      padding: 1.5rem;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    canvas {
+      background-color: #fdfaf7;
+      border: 2px solid #362f2d;
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    .controls {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    button, .back-link {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border: 2px solid #362f2d;
+      cursor: pointer;
+      text-decoration: none;
+      color: #362f2d;
+      background-color: #f5e16b;
+      border-radius: 6px;
+    }
+
+    button:hover, .back-link:hover {
+      background-color: #c95f76;
+      color: #ffffff;
+    }
+
+    .back-link {
+      background-color: #fdfaf7;
+      margin-top: 1.25rem;
+      display: inline-block;
+    }
+
+    #status-msg {
+      margin-top: 0.75rem;
+      font-weight: 700;
+      color: #c95f76;
+      min-height: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Camera Roll Snake</h1>
+  <p class="subtitle">Use your <strong>arrow keys</strong> to collect film rolls (🎞️) and snap more photos!</p>
+
+  <div class="game-card">
+    <div class="scoreboard">
+      <span>Photos: <span id="score">0</span></span>
+      <span>Best: <span id="best">0</span></span>
+    </div>
+
+    <canvas id="gameCanvas" width="360" height="360"></canvas>
+
+    <div id="status-msg"></div>
+
+    <div class="controls">
+      <button id="startBtn">Start / Restart</button>
+    </div>
+  </div>
+
+  <a href="scratch.html" class="back-link">← Back to Photography Scrapbook</a>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const statusEl = document.getElementById('status-msg');
+    const startBtn = document.getElementById('startBtn');
+
+    const gridSize = 20;
+    const tileCount = canvas.width / gridSize;
+
+    let snake = [];
+    let food = { x: 10, y: 10 };
+    let dx = 1;
+    let dy = 0;
+    let score = 0;
+    let best = Number(localStorage.getItem('cameraSnakeBest')) || 0;
+    let gameLoop = null;
+    let running = false;
+
+    bestEl.textContent = best;
+
+    function resetGame() {
+      snake = [{ x: 8, y: 9 }, { x: 7, y: 9 }, { x: 6, y: 9 }];
+      dx = 1;
+      dy = 0;
+      score = 0;
+      scoreEl.textContent = score;
+      statusEl.textContent = '';
+      placeFood();
+      running = true;
+      if (gameLoop) clearInterval(gameLoop);
+      gameLoop = setInterval(draw, 120);
+    }
+
+    function placeFood() {
+      food.x = Math.floor(Math.random() * tileCount);
+      food.y = Math.floor(Math.random() * tileCount);
+      if (snake.some(seg => seg.x === food.x && seg.y === food.y)) {
+        placeFood();
+      }
+    }
+
+    function draw() {
+      if (!running) return;
+
+      const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+      if (
+        head.x < 0 || head.x >= tileCount ||
+        head.y < 0 || head.y >= tileCount ||
+        snake.some(seg => seg.x === head.x && seg.y === head.y)
+      ) {
+        running = false;
+        clearInterval(gameLoop);
+        statusEl.textContent = 'Out of film! Hit Start / Restart to shoot again.';
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        score += 1;
+        scoreEl.textContent = score;
+        if (score > best) {
+          best = score;
+          bestEl.textContent = best;
+          localStorage.setItem('cameraSnakeBest', best);
+        }
+        placeFood();
+      } else {
+        snake.pop();
+      }
+
+      ctx.fillStyle = '#fdfaf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = '16px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🎞️', food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2 + 1);
+
+      snake.forEach((seg, index) => {
+        ctx.fillStyle = index === 0 ? '#c95f76' : '#8fa356';
+        ctx.fillRect(seg.x * gridSize + 1, seg.y * gridSize + 1, gridSize - 2, gridSize - 2);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!running) return;
+      if (e.key === 'ArrowUp' && dy !== 1) { dx = 0; dy = -1; e.preventDefault(); }
+      else if (e.key === 'ArrowDown' && dy !== -1) { dx = 0; dy = 1; e.preventDefault(); }
+      else if (e.key === 'ArrowLeft' && dx !== 1) { dx = -1; dy = 0; e.preventDefault(); }
+      else if (e.key === 'ArrowRight' && dx !== -1) { dx = 1; dy = 0; e.preventDefault(); }
+    });
+
+    startBtn.addEventListener('click', resetGame);
+
+    ctx.fillStyle = '#fdfaf7';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#362f2d';
+    ctx.font = '14px Courier Prime, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Press "Start / Restart" to shoot!', canvas.width / 2, canvas.height / 2);
+  </script>
+</body>
+</html>
