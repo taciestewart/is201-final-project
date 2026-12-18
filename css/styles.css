@@ -1,0 +1,148 @@
+:root {
+  --bg-cream: #fdfaf7;
+  --blush-nav: #f2b5c4;
+  --berry-accent: #c95f76;
+  --olive-ink: #362f2d;
+  --butter-yellow: #f5e16b;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--olive-ink);
+  font-family: 'Inter', sans-serif;
+  padding-top: 5.5rem; /* Makes room for the fixed top bar */
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  color: var(--olive-ink);
+}
+
+h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.text-accent {
+  color: var(--berry-accent);
+}
+
+.subheading {
+  font-family: 'Courier Prime', monospace;
+  font-size: 1.05rem;
+  color: #5c4f4c;
+  letter-spacing: 0.02em;
+}
+
+.subheading a {
+  color: var(--berry-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--berry-accent);
+}
+
+.subheading a:hover {
+  background-color: var(--butter-yellow);
+  color: var(--olive-ink);
+}
+
+/* Top Navigation Bar */
+#topNav {
+  background-color: var(--blush-nav);
+  border-bottom: 2px solid var(--olive-ink);
+  padding: 0.85rem 2rem;
+}
+
+#topNav .navbar-brand {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--olive-ink);
+}
+
+#topNav .nav-link {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--olive-ink);
+  margin-left: 1.25rem;
+}
+
+#topNav .nav-link:hover,
+#topNav .nav-link.active {
+  color: #ffffff;
+}
+
+/* Profile Photo on About Page */
+.img-profile {
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;
+  border: 3px solid var(--olive-ink);
+}
+
+/* Centered Content Sections */
+.resume-section {
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.about-section {
+  min-height: calc(100vh - 6rem);
+  display: flex;
+  align-items: center;
+}
+
+.divider {
+  max-width: 58rem;
+  margin: 0 auto;
+  border-top: 1px solid #e6d5d8;
+}
+
+.date-badge {
+  display: inline-block;
+  background-color: var(--butter-yellow);
+  border: 1.5px solid var(--olive-ink);
+  padding: 0.25rem 0.7rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.skill-pill {
+  background-color: #ffffff;
+  border: 1.5px solid var(--olive-ink);
+  padding: 0.35rem 0.8rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Social Icons */
+.social-icons .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.8rem;
+  width: 2.8rem;
+  background-color: var(--olive-ink);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  margin-right: 0.75rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.social-icons .social-icon:hover {
+  background-color: var(--berry-accent);
+  transform: translateY(-2px);
+}
